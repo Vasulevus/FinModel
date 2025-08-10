@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: uk-UA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Сезонність","Календар","StartDate","Міри"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.145.1602.0 (25.07)+10647c9fa319b5e39936cdb21328038c371d1fe4
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table Календар
+ref table DateTableTemplate_ae1b0940-c046-4778-a128-88f386795820
+ref table LocalDateTable_1f047006-17a9-4689-8942-2e6c614a659d
+ref table 'Параметр Середня ціна'
+ref table 'Параметр Кількість чеків на м2'
+ref table Міри
+ref table Параметр
+ref table 'Параметр Календар'
+ref table 'Параметр Початкова потужність магазину'
+ref table 'Тривалість виходу на планову потужність'
+ref table LocalDateTable_0bbe1c33-9c33-47b3-8830-02322ae170ac
+
+ref cultureInfo en-US
+

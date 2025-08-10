@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "1c25ded4ba1a08464c34",
+  "position": {
+    "x": 0,
+    "y": 100.27227131597803,
+    "z": 7000,
+    "height": 101.49510389300215,
+    "width": 248.23501313589682,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Тривалість виходу на планову потужність"
+                    }
+                  },
+                  "Property": "Тривалість виходу на планову потужність"
+                }
+              },
+              "queryRef": "Тривалість виходу на планову потужність.Тривалість виходу на планову потужність",
+              "nativeQueryRef": "Тривалість виходу на планову потужність",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "numericStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "т",
+                    "Entity": "Тривалість виходу на планову потужність",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "т"
+                              }
+                            },
+                            "Property": "Тривалість виходу на планову потужність"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "6D"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

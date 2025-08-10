@@ -1,0 +1,19 @@
+expression StartDate = #date(2025, 2, 1) meta [IsParameterQuery=true, Type="Any", IsParameterQueryRequired=true]
+	lineageTag: d72184d8-df22-49ea-9a77-6995e43490ee
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Date
+
+expression Сезонність =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("ZdGxDoIwEAbgdyFxu4FCC/ZZDO8iOrgYEzVxkEkXV2Mk6iC8wt0bee2Z0sAAHfrx9+e6WCTY0I5W+MZPAokBbWe8lu41h8wtWVIBsz22tMQWX/x8aev3rXHARjgXfMYHnTh1oEaPqRZ65dQ7PgK1kCmvImqE3nyFgZZQ6nHbQmjDP9QHWIAp/GYES4EXn9lHx+siZKoUUv+J2IOMgOqogZ6Py1rBJ+x4CMMIXJaW0AirNPSlmnXHVe74dDsKVDb1SvyRlrTGZ5yep+MJq//VXfguNoEaUJMBc2r1Aw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Місяць = _t, #"Кількість чеків" = _t, #"Середня ціна" = _t, Комплексність = _t, #"Номер Місяця" = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Кількість чеків", Percentage.Type}, {"Середня ціна", Percentage.Type}, {"Комплексність", Percentage.Type}, {"Номер Місяця", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 7d3c0005-aa53-455d-9e33-01f8a3cb63aa
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

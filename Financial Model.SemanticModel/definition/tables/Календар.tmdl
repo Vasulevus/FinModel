@@ -1,0 +1,77 @@
+table Календар
+	lineageTag: 44ca6e89-639a-4c21-88a1-c15e59360cb7
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 10cae2be-1232-4dfc-86b6-d424a5b94516
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 55ceb504-b100-40ee-8391-29cc5c21ca40
+			defaultHierarchy: LocalDateTable_1f047006-17a9-4689-8942-2e6c614a659d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a15990f-cb8b-48bc-a608-280bc6d212be
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: ad51f571-4326-4ca4-b8b5-7847b0409df7
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 742a3b15-ad72-4980-a96f-a4a91ef1a9e3
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Календар = m
+		mode: import
+		source = ```
+				let
+				//використовуємо параметр для встановлення дати початку
+				    Source  = StartDate,
+				// Знаходимо сьогоднішню дату 
+				    Today = Date.AddMonths( Date.AddYears(StartDate,2), -1),
+				//розраховуємо кількість днів між початковою датою та сьогоднішнім днем
+				    #"Duration Of Days" = Duration.Days( Today - Source ) + 1,
+				//створюємо список всіх днів між початковою датою та сьогоднішньою    
+				    #"List Of Days" = List.Dates( Source, #"Duration Of Days", #duration( 1,0,0,0 ) ),
+				// перетворюємо список на таблицю    
+				    #"Turn To Table" = Table.FromList(#"List Of Days", Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Calculated Start of Month" = Table.TransformColumns(#"Turn To Table",{{"Column1", Date.StartOfMonth, type date}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Calculated Start of Month"),
+				// перейменовуємо та змінюємо тип даних    
+				    #"Rename And Change of Type" = Table.TransformColumnTypes( Table.RenameColumns(#"Removed Duplicates",{{"Column1", "Date"}}), {{"Date", type date}} ),
+				// додаємо стовпчик / поле "Рік"
+				    #"Add Year Column" = Table.AddColumn(#"Rename And Change of Type", "Year", each Date.Year([Date]), Int64.Type),
+				// додаємо стовпчик / поле "Місяць"
+				    #"Add Month Column" = Table.AddColumn( #"Add Year Column", "Month", each Date.Month( [Date] ), Int64.Type ),
+				// додаємо стовпчик / поле "Назва місяця"
+				    #"Add Month Name" = Table.AddColumn( #"Add Month Column", "Month Name", each Date.MonthName( [Date] ), type text )
+				in
+				    #"Add Month Name"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

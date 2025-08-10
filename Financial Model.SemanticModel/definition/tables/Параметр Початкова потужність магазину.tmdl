@@ -1,0 +1,28 @@
+table 'Параметр Початкова потужність магазину'
+	lineageTag: 8331d797-7d36-403c-92d0-5ff17772ffac
+
+	measure 'Значення Початкова потужність магазину' = SELECTEDVALUE('Параметр Початкова потужність магазину'[Початкова потужність магазину], "0.7")
+		lineageTag: 32ac7f0f-3049-4e39-90cb-a65e0c779506
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Початкова потужність магазину'
+		lineageTag: 7abba66a-c4e7-4486-84dc-4713566a2feb
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Параметр Початкова потужність магазину' = calculated
+		mode: import
+		source = GENERATESERIES(0.5, 0.95, 0.05)
+
+	annotation PBI_Id = 8b37bb27d513404cad23874a6ed6bcee
+

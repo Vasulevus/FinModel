@@ -1,0 +1,26 @@
+table Параметр
+	lineageTag: 58645ae8-c4f8-4ccb-a310-8294af1072c9
+
+	measure 'Значення Площа приміщення' = SELECTEDVALUE('Параметр'[Площа приміщення], 520)
+		formatString: 0
+		lineageTag: a86283dd-0a8a-4a90-8252-61ff6dd637ab
+
+	column 'Площа приміщення'
+		formatString: 0
+		lineageTag: 9198fd08-b899-4d79-8665-0ce338664b4d
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition Параметр = calculated
+		mode: import
+		source = GENERATESERIES(100, 1000, 10)
+
+	annotation PBI_Id = 0448bb7b3713420189f09b0495693623
+

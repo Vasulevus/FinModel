@@ -1,0 +1,54 @@
+// Ласкаво просимо до подання запитів DAX! // Дізнайтеся більше про запити DAX на сторінці https://aka.ms/dax-queries.
+// Щоб отримати доступ до швидких запитів або попросити Copilot допомогти з написанням запитів DAX, клацайте правою кнопкою миші таблиці, стовпці або міри в області даних.
+DEFINE
+VAR __first_date = DATE(2025,02,01)
+VAR __min_date = DATE(2025,03,01) -- MIN('Параметр Календар'[Date])
+VAR __first_diff = DATEDIFF( __first_date,__min_date,MONTH)
+VAR __diff = 1 -[Значення Початкова потужність магазину]
+VAR __full_potential_date = EDATE( __min_date, [Значення Тривалість виходу на планову потужність])
+VAR __number_of_monthes = [Значення Тривалість виходу на планову потужність]
+--VAR __number_of_monthes = COUNTROWS(FILTER('Календар','Календар'[Date] > __min_date && 'Календар'[Date] <= __full_potential_date))
+VAR __test_filter =FILTER('Календар','Календар'[Date] >= __min_date && 'Календар'[Date] <= __full_potential_date)
+VAR __percent = DIVIDE(__diff,__number_of_monthes)
+VAR __filter_first_date = SUMMARIZECOLUMNS('Календар'[Date], FILTER('Календар', 'Календар'[Date] >= __min_date))
+VAR __filter_full_date = SUMMARIZECOLUMNS('Календар'[Date], FILTER('Календар', 'Календар'[Date] >= __full_potential_date))
+VAR __add_min = 
+    ADDCOLUMNS(
+        __filter_first_date,
+        "@Start",
+        SWITCH(
+            TRUE(),
+        'Календар'[Date] = __min_date, [Значення Початкова потужність магазину],
+        'Календар'[Date] >=__full_potential_date, 1,
+        'Календар'[Date] > __min_date, {__percent}
+        )
+        /*
+        CALCULATE(
+           [Значення Початкова потужність магазину]
+           ,FILTER('Календар','Календар'[Date] = __first_date)
+        )
+        */
+    )
+    
+VAR __comp = 
+    ADDCOLUMNS(
+        __add_min,
+    --    "@Comp@",
+    --    SUMX(__add_min, [@Start]),
+        "@Gen",
+        IF([@Start] = 1, 1,
+      (RANKX(
+    ALL('Календар'),
+    'Календар'[Date],
+    ,
+    ASC,
+    DENSE
+)-__first_diff )* [@Start] + [Значення Початкова потужність магазину]
+    )
+    )
+    
+
+// Щоб спробувати цей зразок запиту DAX, натисніть кнопку "Виконати".
+EVALUATE
+__comp
+--{__first_diff}

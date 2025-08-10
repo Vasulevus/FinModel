@@ -1,0 +1,26 @@
+table 'Тривалість виходу на планову потужність'
+	lineageTag: b336a9b8-151d-4222-9167-71d99802944e
+
+	measure 'Значення Тривалість виходу на планову потужність' = SELECTEDVALUE('Тривалість виходу на планову потужність'[Тривалість виходу на планову потужність], 4)
+		formatString: 0
+		lineageTag: 85b62466-fcdd-4e70-864b-f035fa118d38
+
+	column 'Тривалість виходу на планову потужність'
+		formatString: 0
+		lineageTag: 609f0089-74c3-4d7c-a3db-53c6c86cecf7
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Тривалість виходу на планову потужність' = calculated
+		mode: import
+		source = GENERATESERIES(1, 10, 1)
+
+	annotation PBI_Id = d8a8b5017d8b401abb36e99536deece0
+

@@ -1,0 +1,94 @@
+table Міри
+	lineageTag: 51747092-d7d6-4600-bb5e-780d95c9e1cb
+
+	measure 'Середня кількість чеків' = [Кількість чеків на м2 Value] * [Значення Площа приміщення]
+		lineageTag: 05cc64b5-b08b-498a-b2fc-6b36d90ad4d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Кількість чеків' = [Кількість чеків на м2 Value] * [Значення Площа приміщення]
+		lineageTag: 1f724159-dbfd-460b-b211-bc918d7dac0a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Відсоток планових продажів' = ```
+			
+			VAR __first_date = DATE(2025,02,01)-- MIN('Параметр Календар'[Date])
+			VAR __min_date = MIN('Параметр Календар'[Date])
+			VAR __first_diff = DATEDIFF( __first_date,__min_date,MONTH)+1
+			VAR __diff = 1 -[Значення Початкова потужність магазину]
+			VAR __full_potential_date = EDATE( __min_date, [Значення Тривалість виходу на планову потужність])
+			VAR __number_of_monthes = [Значення Тривалість виходу на планову потужність]
+			--VAR __number_of_monthes = COUNTROWS(FILTER('Календар','Календар'[Date] > __min_date && 'Календар'[Date] <= __full_potential_date))
+			VAR __test_filter =FILTER('Календар','Календар'[Date] >= __min_date && 'Календар'[Date] <= __full_potential_date)
+			VAR __percent = DIVIDE(__diff,__number_of_monthes)
+			VAR __filter_first_date = SUMMARIZECOLUMNS('Календар'[Date], FILTER('Календар', 'Календар'[Date] >= __min_date))
+			VAR __filter_full_date = SUMMARIZECOLUMNS('Календар'[Date], FILTER('Календар', 'Календар'[Date] >= __full_potential_date))
+			VAR __add_min = 
+			    ADDCOLUMNS(
+			        __filter_first_date,
+			        "@Start",
+			        SWITCH(
+			            TRUE(),
+			        'Календар'[Date] = __min_date, [Значення Початкова потужність магазину],
+			        'Календар'[Date] >=__full_potential_date, 1,
+			        'Календар'[Date] > __min_date, {__percent}
+			        )
+			        /*
+			        CALCULATE(
+			           [Значення Початкова потужність магазину]
+			           ,FILTER('Календар','Календар'[Date] = __first_date)
+			        )
+			        */
+			    )
+			    
+			VAR __comp = 
+			    ADDCOLUMNS(
+			        __add_min,
+			    --    "@Comp@",
+			    --    SUMX(__add_min, [@Start]),
+			        "@Gen",
+			        IF([@Start] = 1, 1,
+			      (RANKX(
+			    ALL('Календар'),
+			    'Календар'[Date],
+			    ,
+			    ASC,
+			    DENSE
+			)-__first_diff )* [@Start] + [Значення Початкова потужність магазину]
+			    )
+			    )
+			
+			// Щоб спробувати цей зразок запиту DAX, натисніть кнопку "Виконати".
+			RETURN
+			
+			    MAXX(
+			    __comp,
+			    [@Gen]
+			)
+			
+			
+			
+			
+			
+			```
+		formatString: 0
+		lineageTag: 013c8e0f-6ad8-4e9e-a683-99ac15c3c81f
+
+	measure 'Середня кількість чеків з % планових продажів' = [Середня кількість чеків] * [Відсоток планових продажів]
+		lineageTag: 79debfd1-e53c-4d40-bd64-e965f777167b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Міри = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

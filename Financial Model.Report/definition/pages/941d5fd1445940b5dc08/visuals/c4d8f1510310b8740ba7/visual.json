@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "c4d8f1510310b8740ba7",
+  "position": {
+    "x": 0,
+    "y": 201.76737520898018,
+    "z": 6000,
+    "height": 99.04943873895391,
+    "width": 247.0121805588727,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Параметр Початкова потужність магазину"
+                    }
+                  },
+                  "Property": "Початкова потужність магазину"
+                }
+              },
+              "queryRef": "Початкова потужність магазину.Початкова потужність магазину",
+              "nativeQueryRef": "Початкова потужність магазину",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "numericStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "0.6000000000000001D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "п",
+                    "Entity": "Параметр Початкова потужність магазину",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "п"
+                              }
+                            },
+                            "Property": "Початкова потужність магазину"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "0.6000000000000001D"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

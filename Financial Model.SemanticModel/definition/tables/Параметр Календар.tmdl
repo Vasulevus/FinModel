@@ -1,0 +1,25 @@
+table 'Параметр Календар'
+	lineageTag: 79312e04-7742-4c93-9b7e-2e0665708905
+
+	column Date
+		formatString: Long Date
+		lineageTag: 2b501d58-d9a2-4865-845f-fdf3af9d8c3d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Календар[Date]
+
+		variation Варіація
+			isDefault
+			relationship: 4d8922ea-2880-4fef-aed7-c21dfc7dc27d
+			defaultHierarchy: LocalDateTable_0bbe1c33-9c33-47b3-8830-02322ae170ac.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Параметр Календар' = calculated
+		mode: import
+		source = SUMMARIZECOLUMNS( 'Календар'[Date])
+
+	annotation PBI_Id = d695aa58140e4add9e015dc693d729e4
+

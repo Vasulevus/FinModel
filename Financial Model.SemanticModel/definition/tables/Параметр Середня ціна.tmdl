@@ -1,0 +1,26 @@
+table 'Параметр Середня ціна'
+	lineageTag: f7384088-f90b-46a4-99b8-5ae84c48d867
+
+	measure 'Середня ціна Value' = SELECTEDVALUE('Параметр Середня ціна'[Середня ціна], 300)
+		formatString: 0
+		lineageTag: d23257d8-cedc-48f9-ab89-62fb71c2e0fc
+
+	column 'Середня ціна'
+		formatString: 0
+		lineageTag: a8058515-8426-48eb-98c2-6e3a496e0b88
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Параметр Середня ціна' = calculated
+		mode: import
+		source = GENERATESERIES(200, 1000, 10)
+
+	annotation PBI_Id = f154bb4e70ed4ca5849e4bc59c0ecc98
+

@@ -1,0 +1,10 @@
+relationship 55ceb504-b100-40ee-8391-29cc5c21ca40
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Календар.Date
+	toColumn: LocalDateTable_1f047006-17a9-4689-8942-2e6c614a659d.Date
+
+relationship 4d8922ea-2880-4fef-aed7-c21dfc7dc27d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Параметр Календар'.Date
+	toColumn: LocalDateTable_0bbe1c33-9c33-47b3-8830-02322ae170ac.Date
+

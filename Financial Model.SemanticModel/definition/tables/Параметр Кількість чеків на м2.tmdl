@@ -1,0 +1,28 @@
+table 'Параметр Кількість чеків на м2'
+	lineageTag: cbd6f88f-8df2-44fc-96af-a91f37c97d46
+
+	measure 'Кількість чеків на м2 Value' = SELECTEDVALUE('Параметр Кількість чеків на м2'[Кількість чеків на м2], "6.0")
+		lineageTag: 77a93ec0-a0c8-4712-b989-fd596226f4f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Кількість чеків на м2'
+		lineageTag: c9c10b3d-46d9-4323-8dd8-7b77aa75714b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Параметр Кількість чеків на м2' = calculated
+		mode: import
+		source = GENERATESERIES(1, 20, 0.1)
+
+	annotation PBI_Id = 185127d236e64b6da9dcdde4bb26eaec
+
